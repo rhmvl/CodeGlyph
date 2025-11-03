@@ -11,7 +11,7 @@ use crate::types::{IRNode, Link, NodeMetrics, ProjectMetrics};
 ///
 /// Decision nodes considered: if_statement, for_statement, while_statement,
 /// do_statement, switch_statement, conditional_expression, catch_clause, ternary_expression
-pub fn estimate_complexity<'tree>(node: &Node<'tree>, source: &str) -> f64 {
+pub fn estimate_complexity<'tree>(node: &Node<'tree>, _source: &str) -> f64 {
     let mut complexity = 1.0_f64;
 
     let mut stack = vec![node.clone()];
@@ -90,7 +90,7 @@ pub fn count_imports<'tree>(node: &Node<'tree>, source: &str) -> usize {
 /// Returns (functions, classes, methods, calls) as usize tuples.
 pub fn count_functions_classes_methods_calls<'tree>(
     node: &Node<'tree>,
-    source: &str,
+    _source: &str,
 ) -> (usize, usize, usize, usize) {
     let mut functions = 0;
     let mut classes = 0;

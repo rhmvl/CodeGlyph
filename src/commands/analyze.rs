@@ -28,12 +28,14 @@ impl AnalyzeCmd {
         println!("Analyzing {} ...", path.display());
 
         // Parse source(s)
-        let nodes = parse_project(path)?;
+        // TODO: Get the project name or id from a config file (ex: package.json, Cargo.toml)
+        let project_id = name;
+        let nodes = parse_project(project_id, path)?;
         let links = compute_links(&nodes);
         let metrics = compute_project_metrics(&nodes);
 
         let project = Project { 
-            id: name.to_string(),
+            id: project_id.to_string(),
             name: name.to_string(),
             language: vec!["typescript".into(), "javascript".into()],
             created_at: chrono::Utc::now().to_rfc3339(),

@@ -9,7 +9,7 @@ use anyhow::{Ok, Result};
 pub mod ast;
 pub mod js_parser;
 
-pub fn parse_project(root: &Path) -> Result<Vec<IRNode>> {
+pub fn parse_project(project_id: &str, root: &Path) -> Result<Vec<IRNode>> {
     let mut nodes: Vec<IRNode> = Vec::new();
 
     let js_parser = JsParser::new();
@@ -28,15 +28,15 @@ pub fn parse_project(root: &Path) -> Result<Vec<IRNode>> {
         let u_path = path.to_str().unwrap();
         match ext {
             Some("js") | Some("jsx") => {
-                let f_n = js_parser.parse_file(u_path, &src, tree_sitter_javascript::LANGUAGE.into());
+                let f_n = js_parser.parse_file(u_path, &src, project_id, tree_sitter_javascript::LANGUAGE.into());
                 nodes.extend(f_n);
             }
             Some("ts") => {
-                let f_n = js_parser.parse_file(u_path, &src, tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into());
+                let f_n = js_parser.parse_file(u_path, &src, project_id, tree_sitter_typescript::LANGUAGE_TYPESCRIPT.into());
                 nodes.extend(f_n);
             }
             Some("tsx") => {
-                let f_n = js_parser.parse_file(u_path, &src, tree_sitter_typescript::LANGUAGE_TSX.into());
+                let f_n = js_parser.parse_file(u_path, &src, project_id, tree_sitter_typescript::LANGUAGE_TSX.into());
                 nodes.extend(f_n);
             }
             Some(&_) | None => {}

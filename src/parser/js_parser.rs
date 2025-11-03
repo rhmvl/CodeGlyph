@@ -9,7 +9,7 @@ impl JsParser {
         Self { }
     }
 
-    pub fn parse_file(&self, path: &str, source: &str, lang: Language) -> Vec<IRNode> {
+    pub fn parse_file(&self, path: &str, source: &str, node_parent: &str, lang: Language) -> Vec<IRNode> {
         let mut out = Vec::new();
 
         let mut parser = Parser::new();
@@ -32,7 +32,7 @@ impl JsParser {
             id: path.to_string(),
             name: path.to_string(),
             kind: "module".to_string(),
-            parent: None,
+            parent: Some(node_parent.to_string()),
             path: Some(path.to_string()),
             metrics: Some(file_metrics),
             emotion: None,
