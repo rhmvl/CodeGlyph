@@ -23,9 +23,9 @@ pub fn parse_project(project_id: &str, root: &Path) -> Result<Vec<IRNode>> {
         }
 
         let src = fs::read_to_string(path)?;
-        // detect JS/TS file by extension
         let ext = path.extension().and_then(|s| s.to_str());
         let u_path = path.to_str().unwrap();
+
         match ext {
             Some("js") | Some("jsx") => {
                 let f_n = js_parser.parse_file(u_path, &src, project_id, tree_sitter_javascript::LANGUAGE.into());

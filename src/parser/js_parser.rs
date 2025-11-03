@@ -1,4 +1,6 @@
 use tree_sitter::{Language, Parser, Node};
+use std::path::Path;
+
 use crate::metrics::compute_node_metrics_from_node;
 use crate::types::{IRNode};
 
@@ -29,8 +31,8 @@ impl JsParser {
 
         // Add a top-level module node for the file itself
         out.push(IRNode {
-            id: path.to_string(),
-            name: path.to_string(),
+            id: Self::get_file_name(path),
+            name: Self::get_file_name(path),
             kind: "module".to_string(),
             parent: Some(node_parent.to_string()),
             path: Some(path.to_string()),
@@ -96,7 +98,7 @@ impl JsParser {
             id: format!("{}::fn", name),
             name: name.to_string(),
             kind: "function".to_string(),
-            parent: Some(path.to_string()),
+            parent: Some(Self::get_file_name(path)),
             path: Some(path.to_string()),
             metrics: Some(metrics),
             emotion: None,
@@ -119,7 +121,7 @@ impl JsParser {
             id: format!("{}::class", name),
             name: name.to_string(),
             kind: "class".to_string(),
-            parent: Some(path.to_string()),
+            parent: Some(Self::get_file_name(path)),
             path: Some(path.to_string()),
             metrics: Some(metrics),
             emotion: None,
@@ -152,7 +154,7 @@ impl JsParser {
                         id: format!("{}::fnexpr", ident),
                         name: ident.to_string(),
                         kind: "function".to_string(),
-                        parent: Some(path.to_string()),
+                        parent: Some(Self::get_file_name(path)),
                         path: Some(path.to_string()),
                         metrics: Some(metrics),
                         emotion: None,
@@ -165,8 +167,14 @@ impl JsParser {
                 _ => {}
             }
         }
-
         None
+    }
+
+    fn get_file_name(path: &str) -> String {
+        Path::new(path).file_name()
+            .and_then(|os_str| os_str.to_str())
+            .unwrap_or("")
+            .to_string()
     }
 }
 
